@@ -28,7 +28,7 @@ jobs:
             echo "app.commit=${GITHUB_SHA::7}"
             echo "app.environment=${{ inputs.environment }}"
           } >> src/main/resources/application.properties
-      - name: Build
+      - name: Build package
         run: mvn -B -q package -DskipTests
       - name: Azure login
         if: inputs.environment == 'production' && vars.AZURE_WEBAPP_NAME != ''
