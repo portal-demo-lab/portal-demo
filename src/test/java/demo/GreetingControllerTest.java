@@ -19,6 +19,6 @@ class GreetingControllerTest {
     void returnsWelcomeMessage() throws Exception {
         mvc.perform(get("/greeting"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.message").value("Welcome to the portal"));
+            .andExpect(jsonPath("$.message").value("ポータルへようこそ"));
     }
 }
