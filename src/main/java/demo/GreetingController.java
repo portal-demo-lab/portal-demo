@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class GreetingController {
 
-    static final String MESSAGE = "Welcome to the portal";
+    static final String MESSAGE = "ポータルへようこそ";
 
     @GetMapping("/greeting")
     public Map<String, String> greeting() {
