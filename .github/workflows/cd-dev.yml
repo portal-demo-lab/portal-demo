@@ -1,0 +1,13 @@
+name: CD backend - development
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  call_cd:
+    uses: ./.github/workflows/reusable-cd.yml
+    with:
+      environment: development

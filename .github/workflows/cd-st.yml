@@ -1,0 +1,17 @@
+name: CD backend - staging
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - ST.*.*.*
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  call_cd:
+    uses: ./.github/workflows/reusable-cd.yml
+    with:
+      environment: staging

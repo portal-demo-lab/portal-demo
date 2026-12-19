@@ -1,0 +1,17 @@
+name: CD backend - production
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - PROD.*.*.*
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  call_cd:
+    uses: ./.github/workflows/reusable-cd.yml
+    with:
+      environment: production
